@@ -1,0 +1,31 @@
+{
+  "name": "create-library-component",
+  "version": "0.1.0",
+  "description": "Figma plugin: convert a selection into a styled component set with default variant and text properties.",
+  "private": true,
+  "scripts": {
+    "build": "npm run clean && npm run build:code && npm run build:ui && npm run copy:manifest",
+    "build:code": "esbuild src/code.ts --bundle --target=es2017 --format=iife --outfile=dist/code.js",
+    "build:ui": "vite build",
+    "copy:manifest": "cp manifest.json dist/manifest.json",
+    "clean": "rm -rf dist",
+    "watch": "npm run clean && npm run copy:manifest && concurrently -k -n code,ui \"npm:watch:code\" \"npm:watch:ui\"",
+    "watch:code": "esbuild src/code.ts --bundle --target=es2017 --format=iife --outfile=dist/code.js --watch",
+    "watch:ui": "vite build --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.108.0",
+    "@preact/preset-vite": "^2.10.5",
+    "concurrently": "^8.2.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.10",
+    "vite-plugin-singlefile": "^2.0.3"
+  },
+  "dependencies": {
+    "@create-figma-plugin/ui": "^4.0.3",
+    "@create-figma-plugin/utilities": "^4.0.3",
+    "preact": "^10.29.2"
+  }
+}

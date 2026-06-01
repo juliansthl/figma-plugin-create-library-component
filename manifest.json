@@ -1,0 +1,15 @@
+{
+  "name": "Create library component",
+  "id": "create-library-component",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "menu": [
+    { "name": "Create", "command": "create" },
+    { "name": "Settings…", "command": "settings" }
+  ],
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}

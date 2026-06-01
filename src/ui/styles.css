@@ -1,0 +1,15 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--figma-color-border);
+  background: var(--figma-color-bg);
+}
+
+.footer-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
